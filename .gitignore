@@ -1,0 +1,59 @@
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Next.js
+.next/
+out/
+.vercel/
+
+# Typescript
+*.tsbuildinfo
+
+# Production
+build/
+dist/
+
+# Testing
+coverage/
+.jest/
+
+# Logs
+logs/
+*.log
+
+# Env files
+.env
+.env.local
+.env.*.local
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Optional: local backups or temp
+*.bak
+*.tmp
+
+# Optional: Mac/Linux swap files
+*.swp
+
+# Optional: Windows system files
+ehthumbs.db
+Desktop.ini
+
+# Optional: local SSL certs
+*.pem
+*.key

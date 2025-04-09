@@ -9,9 +9,13 @@
     "lint": "../wild-frontend/node_modules/.bin/next lint"
   },
   "dependencies": {
+    "@reduxjs/toolkit": "^2.6.1",
     "next": "15.2.4",
+    "next-auth": "^4.24.11",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "react-redux": "^9.2.0",
+    "redux": "^5.0.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
