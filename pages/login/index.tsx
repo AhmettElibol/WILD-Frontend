@@ -181,7 +181,6 @@ const Login: NextPage = () => {
                     />
                   </div>
 
-                  {/* Buttons */}
                   <div className={styles.buttonGroup}>
                     <Button type="submit" variant="primary">
                       Join
