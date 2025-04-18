@@ -41,17 +41,15 @@ const Login: NextPage = () => {
         <div className={styles.logoSection}>
           <Image
             src={background}
-            alt={"Logo background"}
-            width={354}
-            height={480}
+            alt="Logo background"
             className={styles.loginBackground}
+            fill
           />
           <Image
             src={wildLogo}
             alt="WILD Logo"
-            width={200}
-            height={200}
             className={styles.wildLogo}
+            style={{ width: 'min(200px, 40vw)', height: 'auto' }}
           />
         </div>
 
@@ -69,7 +67,6 @@ const Login: NextPage = () => {
               >
                 <h1 className={styles.title}>Welcome!</h1>
                 <form onSubmit={handleLogin} className={styles.form}>
-                  {/* Email Input */}
                   <div className={styles.inputGroup}>
                     <label htmlFor="email" className={styles.label}>
                       Email
@@ -84,7 +81,6 @@ const Login: NextPage = () => {
                     />
                   </div>
 
-                  {/* Password Input */}
                   <div className={styles.inputGroup}>
                     <label htmlFor="password" className={styles.label}>
                       Password
@@ -110,6 +106,7 @@ const Login: NextPage = () => {
                           alt="Toggle password visibility"
                           width={20}
                           height={20}
+                          style={{ width: 'clamp(16px, 4vw, 20px)', height: 'auto' }}
                         />
                       </button>
 
@@ -119,7 +116,6 @@ const Login: NextPage = () => {
                     </Link>
                   </div>
 
-                  {/* Buttons */}
                   <div className={styles.buttonGroup}>
                     <Button type="submit" variant="primary">
                       Login
@@ -134,13 +130,13 @@ const Login: NextPage = () => {
 
                   <span className={styles.orText}>or</span>
 
-                  {/* Sign in with Steam */}
                   <button type="button" className={styles.steamButton}>
                     <Image
                       src={steamLogo}
-                      alt={""}
+                      alt="Steam Logo"
                       width={25}
                       height={25}
+                      style={{ width: 'clamp(20px, 5vw, 25px)', height: 'auto' }}
                     /> Sign in with Steam
                   </button>
                 </form>
@@ -156,7 +152,6 @@ const Login: NextPage = () => {
               >
                 <h1 className={styles.title}>Join WILD!</h1>
                 <form onSubmit={handleSignup} className={styles.form}>
-                  {/* Username Input */}
                   <div className={styles.inputGroup}>
                     <label htmlFor="username" className={styles.label}>
                       Username
@@ -171,7 +166,6 @@ const Login: NextPage = () => {
                     />
                   </div>
 
-                  {/* Age Input */}
                   <div className={styles.inputGroup}>
                     <label htmlFor="age" className={styles.label}>
                       Age
