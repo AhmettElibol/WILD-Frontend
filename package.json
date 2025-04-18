@@ -3,13 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "../wild-frontend/node_modules/.bin/next dev --turbopack",
-    "build": "../wild-frontend/node_modules/.bin/next build",
-    "start": "../wild-frontend/node_modules/.bin/next start",
-    "lint": "../wild-frontend/node_modules/.bin/next lint"
+    "dev": "node_modules/.bin/next dev --turbopack",
+    "build": "node_modules/.bin/next build",
+    "start": "node_modules/.bin/next start",
+    "lint": "node_modules/.bin/next lint"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.6.1",
+    "framer-motion": "^12.7.4",
     "next": "15.2.4",
     "next-auth": "^4.24.11",
     "react": "^19.0.0",
