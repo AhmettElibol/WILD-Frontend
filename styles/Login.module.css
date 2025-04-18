@@ -129,6 +129,7 @@
 }
 
 .forgotPassword:hover {
+  margin-left: 0;
   text-decoration: underline;
 }
 
@@ -165,4 +166,23 @@
 
 .steamButton:hover {
   background: #e5e5e5;
+}
+
+.ageInput {
+  -moz-appearance: textfield;
+}
+
+.ageInput::-webkit-outer-spin-button,
+.ageInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.backLabel {
+  margin-left: 0;
+}
+
+.backLabel:hover {
+  text-decoration: underline;
+  cursor:  pointer;
 }
