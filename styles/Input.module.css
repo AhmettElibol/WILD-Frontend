@@ -1,0 +1,40 @@
+.input {
+  width: 100%;
+  padding: 0.65rem 2rem 0.65rem 0.65rem;
+  border: none;
+  box-sizing: border-box;
+  background: #101730;
+  color: #fff;
+  font-size: clamp(0.9rem, 4vw, 1rem);
+}
+
+.input:focus {
+  outline: none;
+  border: 1px solid #3982F0;
+}
+
+.numberInput {
+  -moz-appearance: textfield;
+}
+
+.numberInput::-webkit-outer-spin-button,
+.numberInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.error {
+  border: 1px solid red;
+}
+
+@media (max-width: 768px) {
+  .input {
+    padding: 0.5rem;
+  }
+}
+
+@media (min-width: 468px) {
+  .input {
+    font-size: clamp(0.8rem, 4vw, 0.9rem);
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import Button from "@/components/Button";
+import Input from "@/components/Input";
 import Image from "next/image";
 import { NextPage } from "next";
 import React, { useState } from "react";
@@ -11,23 +12,43 @@ import steamLogo from "@/public/steam-logo.svg";
 import background from "@/public/login-background.jpeg";
 import eyeIcon from "@/public/eye-icon.svg";
 import { motion, AnimatePresence } from "framer-motion";
+import { useInput } from "@/hooks/useInput";
 
 const Login: NextPage = () => {
   const [isLogin, setIsLogin] = useState<boolean>(true);
-  const [email, setEmail] = useState<string>("");
-  const [password, setPassword] = useState<string>("");
   const [showPassword, setShowPassword] = useState<boolean>(false);
-  const [username, setUsername] = useState<string>("");
-  const [age, setAge] = useState<string>("");
+
+  const validateEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  const validatePassword = (value: string) => value.length >= 6;
+  const validateUsername = (value: string) => value.length >= 3;
+  const validateAge = (value: string) => parseInt(value) >= 13;
+
+  // Login inputs
+  const emailInput = useInput("", validateEmail);
+  const passwordInput = useInput("", validatePassword);
+
+  //Sign up inputs
+  const usernameInput = useInput("", validateUsername);
+  const ageInput = useInput("", validateAge);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Login attempted with:", { email, password });
+    if (!emailInput.hasError && !passwordInput.hasError) {
+      console.log("Login attempted with:", {
+        email: emailInput.value,
+        password: passwordInput.value,
+      });
+    }
   };
 
   const handleSignup = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Signup attempted with:", { username, age });
+    if (!usernameInput.hasError && !ageInput.hasError) {
+      console.log("Signup attempted with:", {
+        username: usernameInput.value,
+        age: ageInput.value,
+      });
+    }
   };
 
   const togglePasswordVisibility = () => {
@@ -53,7 +74,7 @@ const Login: NextPage = () => {
           />
         </div>
 
-        {/* Right Section: Login Form */}
+        {/* Right Section: Login/Sign up Form */}
         <div className={styles.formSection}>
           <AnimatePresence mode="wait">
             {isLogin ? (
@@ -71,12 +92,12 @@ const Login: NextPage = () => {
                     <label htmlFor="email" className={styles.label}>
                       Email
                     </label>
-                    <input
+                    <Input
                       type="email"
-                      id="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className={styles.input}
+                      value={emailInput.value}
+                      onChange={emailInput.handleInputChange}
+                      onBlur={emailInput.handleInputBlur}
+                      hasError={emailInput.hasError}
                       required
                     />
                   </div>
@@ -86,12 +107,12 @@ const Login: NextPage = () => {
                       Password
                     </label>
                     <div className={styles.inputWrapper}>
-                      <input
+                      <Input
                         type={showPassword ? "text" : "password"}
-                        id="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        className={styles.input}
+                        value={passwordInput.value}
+                        onChange={passwordInput.handleInputChange}
+                        onBlur={passwordInput.handleInputBlur}
+                        hasError={passwordInput.hasError}
                         required
                       />
 
@@ -109,8 +130,8 @@ const Login: NextPage = () => {
                           style={{ width: 'clamp(16px, 4vw, 20px)', height: 'auto' }}
                         />
                       </button>
-
                     </div>
+
                     <Link href="/forgot-password" className={styles.forgotPassword}>
                       Forgot password?
                     </Link>
@@ -120,10 +141,7 @@ const Login: NextPage = () => {
                     <Button type="submit" variant="primary">
                       Login
                     </Button>
-                    <Button
-                      variant="secondary"
-                      onClick={() => setIsLogin(false)}
-                    >
+                    <Button variant="secondary" onClick={() => setIsLogin(false)}>
                       Sign up
                     </Button>
                   </div>
@@ -156,12 +174,12 @@ const Login: NextPage = () => {
                     <label htmlFor="username" className={styles.label}>
                       Username
                     </label>
-                    <input
+                    <Input
                       type="text"
-                      id="username"
-                      value={username}
-                      onChange={(e) => setUsername(e.target.value)}
-                      className={styles.input}
+                      value={usernameInput.value}
+                      onChange={usernameInput.handleInputChange}
+                      onBlur={usernameInput.handleInputBlur}
+                      hasError={usernameInput.hasError}
                       required
                     />
                   </div>
@@ -170,12 +188,12 @@ const Login: NextPage = () => {
                     <label htmlFor="age" className={styles.label}>
                       Age
                     </label>
-                    <input
+                    <Input
                       type="number"
-                      id="age"
-                      value={age}
-                      onChange={(e) => setAge(e.target.value)}
-                      className={`${styles.input} ${styles.ageInput}`}
+                      value={ageInput.value}
+                      onChange={ageInput.handleInputChange}
+                      onBlur={ageInput.handleInputBlur}
+                      hasError={ageInput.hasError}
                       min="13"
                       required
                     />

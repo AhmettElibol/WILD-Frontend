@@ -64,21 +64,6 @@
   gap: 0.5rem;
 }
 
-.input {
-  width: 100%;
-  padding: 0.65rem 2rem 0.65rem 0.65rem;
-  border: none;
-  box-sizing: border-box;
-  background: #101730;
-  color: #fff;
-  font-size: clamp(0.9rem, 4vw, 1rem);
-}
-
-.input:focus {
-  outline: none;
-  border: 1px solid #3982F0;
-}
-
 .inputWrapper {
   position: relative;
   width: 100%;
@@ -105,6 +90,7 @@
   font-size: clamp(0.8rem, 3vw, 0.9rem);
   color: #5E728A;
   margin-left: 0.5rem;
+  width: fit-content;
 }
 
 .forgotPassword {
@@ -157,16 +143,6 @@
   background: #e5e5e5;
 }
 
-.ageInput {
-  -moz-appearance: textfield;
-}
-
-.ageInput::-webkit-outer-spin-button,
-.ageInput::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
 .backLabel {
   width: fit-content;
   margin-left: 0;
@@ -202,10 +178,6 @@
     padding: 1.5rem;
   }
 
-  .input {
-    padding: 0.5rem;
-  }
-
   .buttonGroup {
     flex-direction: column;
     gap: 0.75rem;
@@ -239,10 +211,6 @@
 
   .title {
     font-size: clamp(1.2rem, 6vw, 1.5rem);
-  }
-
-  .input {
-    font-size: clamp(0.8rem, 4vw, 0.9rem);
   }
 
   .label {
