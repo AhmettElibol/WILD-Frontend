@@ -1,29 +1,31 @@
 import { useState } from "react";
 
 export function useInput(defaultValue, validationFn) {
-  const [entredValue, setEntredValue] = useState({
+  const [enteredValue, setEnteredValue] = useState({
     value: defaultValue,
     didEdit: false,
   });
 
-  const valueIsValid = validationFn(entredValue.value);
+  const valueIsValid = validationFn(enteredValue.value);
   // const [didEdit, setDidEdit] = useState(false);
+
   function handleInputChange(e) {
-    setEntredValue({
+    setEnteredValue({
       value: e.target.value,
       didEdit: false,
     });
   }
+
   function handleInputBlur() {
-    setEntredValue((prevEntredValue) => ({
-      ...prevEntredValue,
+    setEnteredValue((prevEnteredValue) => ({
+      ...prevEnteredValue,
       didEdit: true,
     }));
   }
 
   return {
-    value: entredValue.value,
-    hasError: entredValue.didEdit && !valueIsValid,
+    value: enteredValue.value,
+    hasError: enteredValue.didEdit && !valueIsValid,
     handleInputBlur,
     handleInputChange,
   };
