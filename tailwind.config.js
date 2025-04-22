@@ -6,11 +6,14 @@ module.exports = {
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
+    fontFamily: {
+      sans: ['Open-Sans', 'sans-serif']
+    },
     extend: {
       colors: {
       'primary-blue': '#3982F0',
         'primary-darkblue': '#101730',
-        'secondary-gray': '#5e728a'
+        'secondary-gray': '#5E728A'
       },
     },
   },
