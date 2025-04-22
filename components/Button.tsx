@@ -1,5 +1,4 @@
 import React from "react";
-import styles from "@/styles/Button.module.css";
 
 interface ButtonProps {
   children: React.ReactNode;
@@ -20,7 +19,15 @@ const Button: React.FC<ButtonProps> = ({
     <button
       type={type}
       onClick={onClick}
-      className={`${styles.button} ${styles[variant]} ${className}`}
+      className={[
+        "py-2.5 text-base font-medium cursor-pointer transition-colors duration-200 ease-in flex-1",
+        variant === "primary"
+          ? "bg-primary-blue text-white border-none hover:bg-[#2563eb]"
+          : "bg-black text-white border border-primary-blue hover:bg-[#3a3a3a]",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
       {children}
     </button>
