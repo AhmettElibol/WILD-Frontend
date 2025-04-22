@@ -23,12 +23,12 @@ const Login: NextPage = () => {
   const validateAge = (value: string) => parseInt(value) >= 13;
 
   // Login inputs
-  const emailInput = useInput("", validateEmail);
-  const passwordInput = useInput("", validatePassword);
+  const emailInput = useInput("", validateEmail,false);
+  const passwordInput = useInput("", validatePassword, false);
 
   // Sign up inputs
-  const usernameInput = useInput("", validateUsername);
-  const ageInput = useInput("", validateAge);
+  const usernameInput = useInput("", validateUsername, false);
+  const ageInput = useInput("", validateAge, false);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -102,8 +102,8 @@ const Login: NextPage = () => {
                     <Input
                       type="email"
                       value={emailInput.value}
-                      onChange={emailInput.handleInputChange}
-                      onBlur={emailInput.handleInputBlur}
+                      onChange={emailInput.handleChange}
+                      onBlur={emailInput.handleBlur}
                       hasError={emailInput.hasError}
                       required
                     />
@@ -120,8 +120,8 @@ const Login: NextPage = () => {
                       <Input
                         type={showPassword ? "text" : "password"}
                         value={passwordInput.value}
-                        onChange={passwordInput.handleInputChange}
-                        onBlur={passwordInput.handleInputBlur}
+                        onChange={passwordInput.handleChange}
+                        onBlur={passwordInput.handleBlur}
                         hasError={passwordInput.hasError}
                         required
                       />
@@ -201,8 +201,8 @@ const Login: NextPage = () => {
                     <Input
                       type="text"
                       value={usernameInput.value}
-                      onChange={usernameInput.handleInputChange}
-                      onBlur={usernameInput.handleInputBlur}
+                      onChange={usernameInput.handleChange}
+                      onBlur={usernameInput.handleBlur}
                       hasError={usernameInput.hasError}
                       required
                     />
@@ -218,8 +218,8 @@ const Login: NextPage = () => {
                     <Input
                       type="number"
                       value={ageInput.value}
-                      onChange={ageInput.handleInputChange}
-                      onBlur={ageInput.handleInputBlur}
+                      onChange={ageInput.handleChange}
+                      onBlur={ageInput.handleBlur}
                       hasError={ageInput.hasError}
                       min="13"
                       required
