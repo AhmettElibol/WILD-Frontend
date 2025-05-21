@@ -7,7 +7,9 @@ module.exports = {
   ],
   theme: {
     fontFamily: {
-      sans: ['Open-Sans', 'sans-serif']
+      sans: ['Open-Sans', 'sans-serif'],
+      orbitron: ['Orbitron', 'sans-serif'],
+      inter: ['Inter', 'sans-serif'],
     },
     extend: {
       colors: {
