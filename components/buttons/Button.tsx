@@ -9,12 +9,12 @@ interface ButtonProps {
 }
 
 const Button: React.FC<ButtonProps> = ({
-                                         children,
-                                         onClick,
-                                         type = "button",
-                                         variant = "primary",
-                                         className = "",
-                                       }) => {
+  children,
+  onClick,
+  type = "button",
+  variant = "primary",
+  className = "",
+}) => {
   return (
     <button
       type={type}
