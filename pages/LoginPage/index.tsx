@@ -4,11 +4,10 @@ import Image from "next/image";
 import { NextPage } from "next";
 import React from "react";
 import wildLogo from "@/public/wild-horizontal-logo.svg";
-import steamLogo from "@/public/steam-logo.svg";
 import smokeBg from "@/public/artistic-blurry-colorful-wallpaper-background.png";
 import Link from "next/link";
-import SteamButton from "@/components/buttons/SteamButtom";
-import HexBackground from "@/components/HexBackground";
+import SteamButton from "@/shared/ui/buttons/SteamButtom";
+import HexBackground from "@/shared/ui/background/HexBackground";
 const Login: NextPage = () => {
   return (
     <HexBackground>

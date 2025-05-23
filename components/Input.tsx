@@ -29,9 +29,13 @@ const InputField: React.FC<InputFieldProps> = ({
         border-none
         bg-primary-darkblue
         text-white
-        text-[clamp(0.9rem,4vw,1rem)]
+        text-[clamp(14.4px,4vw,16px)]
         focus:outline-none focus:ring-1 focus:ring-primary-blue
-        ${type === "number" ? "[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" : ""}
+        ${
+          type === "number"
+            ? "[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+            : ""
+        }
         ${hasError ? "ring-1 ring-red-500" : ""}
       `}
       {...inputProps}
