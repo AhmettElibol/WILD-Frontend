@@ -23,7 +23,7 @@
     }
   },
   "include": [
-    "./next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+    "./next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "shared/ui/swiper/SwiperItem.tsx", "shared/ui/swiper/Swiper.tsx"],
   "exclude": [
     "node_modules"
   ]

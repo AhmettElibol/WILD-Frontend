@@ -41,9 +41,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${orbitron.variable} ${inter.variable}`}
       >
-        <div className='container h-[100vh]  text-center'>
-          <div className='relative h-[100%] flex gap-[10px]'>{children}</div>
-        </div>
+        {children}
       </body>
     </html>
   );
