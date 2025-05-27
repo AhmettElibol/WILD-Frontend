@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   title: "WILD",
   description: "WILD: e-sports platform.",
   icons: {
-    icon: '/wild-logo.svg',
+    icon: "/wild-logo.svg",
   },
 };
 
@@ -37,8 +37,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} ${orbitron.variable} ${inter.variable}`}>
+    <html lang='en'>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} ${orbitron.variable} ${inter.variable}`}
+      >
         {children}
       </body>
     </html>
